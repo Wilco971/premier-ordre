@@ -493,8 +493,25 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .bundle h3{font-size:clamp(22px,3vw,30px);letter-spacing:-.02em;line-height:1.15;margin-top:10px}
 @media (max-width:860px){.bundle{grid-template-columns:1fr;gap:22px;padding:34px 0 52px}}
 </style>
+  <style>
+  /* === widgets TradingView (étape 0, étude du 17/12/2026) === */
+  .po-tape{background:#01082d;border-bottom:1px solid rgba(115,51,222,.45)}
+  .po-tv-box{width:100%;background:#01082d;border:1px solid rgba(115,51,222,.35);border-radius:14px;overflow:hidden}
+  .po-tape .po-tv-box{border:none;border-radius:0;background:transparent}
+  .po-tv-note{font-size:.78rem;opacity:.75;margin:.45rem 0 0}
+  .po-tape .po-tv-note{text-align:right;padding:0 .6rem .35rem;margin:0}
+  .po-tv-attr{font-size:.78rem;margin:.25rem 0 1.8rem}
+  .po-tv-attr a{color:#b79cff}
+  .po-tv-title{margin:2.2rem 0 .6rem;color:#e6defc;border-left:4px solid #7333de;padding-left:.6rem}
+  </style>
 </head>
 <body id="haut">
+  <!-- A1 : bandeau de cotations défilant (Ticker Tape TradingView) -->
+  <div class="po-tape">
+    <div class="po-tv-box" id="po-tv-tape" style="height:46px"></div>
+    <p class="po-tv-note">Indices différés d'environ 15 minutes · devises et crypto en temps réel — source : TradingView</p>
+  </div>
+
   <a class="skip" href="#contenu">Aller au contenu</a>
   <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="defs">
     <defs>
@@ -536,7 +553,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <span>Premier Ordre</span>
         </a>
       <nav id="navigation" aria-label="Navigation principale">
-        <a href="#pack">Le pack</a><a href="#sommaire">Sommaire</a><a href="#methode">La méthode</a><a href="#faq">FAQ</a>
+        <a href="#marches">Marchés</a><a href="#pack">Le pack</a><a href="#sommaire">Sommaire</a><a href="#methode">La méthode</a><a href="#faq">FAQ</a>
       </nav>
       <a class="btn small" href="#acheter">Obtenir le pack <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
       <button type="button" class="burger" aria-controls="navigation" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
@@ -583,6 +600,28 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <div><svg aria-hidden="true" viewBox="0 0 42 42"><path d="M5 35h32m-28-6v-8m11 8v-13m11 13V9M5 14 15 6l6 3 12-6"/></svg><p><b>6</b> critères de notation</p></div>
     <div><svg aria-hidden="true" viewBox="0 0 42 42"><path d="M4 14 21 5l17 9v2H4zM8 20v11m9-11v11m8-11v11m9-11v11M4 36h34"/></svg><p><b>11</b> ETF éligibles au PEA</p></div>
   </div>
+
+  <!-- section Marchés (briques A3/A4/A5 de l'étude du 17/12/2026) -->
+  <section class="section wrap po-marches" id="marches">
+    <div class="center">
+      <span class="eyebrow">Les marchés, en continu</span>
+      <h2>Les marchés en un coup d'œil</h2>
+      <p>Indices, devises, matières premières et rendez-vous économiques du jour : la matière même que le pack vous apprend à lire. Premier Ordre est un service d'éducation : ces données sont de l'information, pas un conseil d'achat ou de vente.</p>
+    </div>
+    <h3 class="po-tv-title">Vue d'ensemble des marchés</h3>
+    <div class="po-tv-box" id="po-tv-overview" style="height:620px"></div>
+    <p class="po-tv-note">Cotations différées (environ 15 minutes) pour les indices ; devises et crypto en temps réel — source : TradingView</p>
+    <div class="po-tv-attr"><a href="https://www.tradingview.com/" rel="noopener nofollow" target="_blank">Track all markets on TradingView</a></div>
+    <h3 class="po-tv-title">La carte du S&amp;P 500</h3>
+    <div class="po-tv-box" id="po-tv-heatmap" style="height:520px"></div>
+    <p class="po-tv-note">Carte de chaleur des actions du S&amp;P 500, par secteur et par taille — cotations différées (environ 15 minutes) — source : TradingView</p>
+    <div class="po-tv-attr"><a href="https://www.tradingview.com/" rel="noopener nofollow" target="_blank">Track all markets on TradingView</a></div>
+    <h3 class="po-tv-title">Le calendrier économique</h3>
+    <div class="po-tv-box" id="po-tv-calendar" style="height:620px"></div>
+    <p class="po-tv-note">Rendez-vous économiques du jour et de la semaine (banques centrales, inflation, emploi) — source : TradingView</p>
+    <div class="po-tv-attr"><a href="https://www.tradingview.com/" rel="noopener nofollow" target="_blank">Track all markets on TradingView</a></div>
+  </section>
+
   <section class="section wrap speaker">
     <div class="center">
       <span class="eyebrow">Qui parle&nbsp;?</span>
@@ -934,6 +973,78 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       updateBar();
     })();
 
+  </script>
+
+  <!-- chargeur paresseux des widgets TradingView (lazy-load, étude §6) -->
+  <script>
+  (function(){
+    var SRC='https://s3.tradingview.com/external-embedding/embed-widget-';
+    var CONFIGS={
+      'po-tv-tape':{file:'ticker-tape',cfg:{symbols:[
+        {proName:'TVC:CAC40',title:'CAC 40'},
+        {proName:'FOREXCOM:SPXUSD',title:'S&P 500'},
+        {proName:'FOREXCOM:NSXUSD',title:'Nasdaq 100'},
+        {proName:'FX:EURUSD',title:'EUR / USD'},
+        {proName:'TVC:GOLD',title:'Or'},
+        {proName:'BITSTAMP:BTCUSD',title:'Bitcoin'}],
+        showSymbolLogo:false,colorTheme:'dark',isTransparent:true,displayMode:'adaptive',locale:'fr'}},
+      'po-tv-overview':{file:'market-overview',cfg:{
+        colorTheme:'dark',dateRange:'12M',locale:'fr',isTransparent:true,showFloatingTooltip:true,
+        scaleFontColor:'rgba(219,227,245,1)',gridLineColor:'rgba(240,243,250,0)',
+        symbolActiveColor:'rgba(75,55,177,0.35)',width:'100%',height:620,
+        tabs:[
+          {title:'Indices',symbols:[
+            {s:'TVC:CAC40',d:'CAC 40'},{s:'FOREXCOM:SPXUSD',d:'S&P 500'},
+            {s:'FOREXCOM:NSXUSD',d:'Nasdaq 100'},{s:'TVC:DEU40',d:'DAX 40'}]},
+          {title:'Devises',symbols:[
+            {s:'FX:EURUSD',d:'EUR / USD'},{s:'FX:GBPUSD',d:'GBP / USD'},{s:'FX:USDJPY',d:'USD / JPY'}]},
+          {title:'Matières et crypto',symbols:[
+            {s:'TVC:GOLD',d:'Or'},{s:'TVC:SILVER',d:'Argent'},{s:'TVC:USOIL',d:'Pétrole WTI'},
+            {s:'BITSTAMP:BTCUSD',d:'Bitcoin'},{s:'BITSTAMP:ETHUSD',d:'Ethereum'}]}
+        ]}},
+      'po-tv-heatmap':{file:'stock-heatmap',cfg:{
+        dataSource:'SPX500',blockSize:'market_cap_basic',blockColor:'change',grouping:'sector',
+        locale:'fr',colorTheme:'dark',hasTopBar:false,isDataSetEnabled:true,isZoomEnabled:true,
+        hasSymbolTooltip:true,isMonoSize:false,width:'100%',height:520}},
+      'po-tv-calendar':{file:'events',cfg:{
+        colorTheme:'dark',isTransparent:true,locale:'fr',countryFilter:'fr,eu,us,gb,jp',
+        importanceFilter:'-1,0,1',width:'100%',height:620}}
+    };
+    function load(id){
+      var box=document.getElementById(id);
+      if(!box||box.getAttribute('data-loaded'))return;
+      box.setAttribute('data-loaded','1');
+      var item=CONFIGS[id];
+      var wrap=document.createElement('div');
+      wrap.className='tradingview-widget-container';
+      wrap.style.height='100%';wrap.style.width='100%';
+      var w=document.createElement('div');
+      w.className='tradingview-widget-container__widget';
+      w.style.height='100%';w.style.width='100%';
+      wrap.appendChild(w);
+      var s=document.createElement('script');
+      s.type='text/javascript';s.async=true;
+      s.src=SRC+item.file+'.js';
+      s.innerHTML=JSON.stringify(item.cfg);
+      wrap.appendChild(s);
+      box.appendChild(wrap);
+    }
+    function init(){
+      load('po-tv-tape');
+      var lazy=['po-tv-overview','po-tv-heatmap','po-tv-calendar'];
+      if('IntersectionObserver' in window){
+        var io=new IntersectionObserver(function(entries){
+          entries.forEach(function(e){
+            if(e.isIntersecting){load(e.target.id);io.unobserve(e.target);}
+          });
+        },{rootMargin:'600px'});
+        lazy.forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+      }else{
+        lazy.forEach(load);
+      }
+    }
+    if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
+  })();
   </script>
 </body>
 </html>
