@@ -6,6 +6,14 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  var poConsent = null;
+  try { poConsent = localStorage.getItem('po_consent'); } catch (e) {}
+  gtag('consent', 'default', {
+    'analytics_storage': poConsent === 'granted' ? 'granted' : 'denied',
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied'
+  });
   gtag('js', new Date());
   gtag('config', 'G-33X45PYHT0');
 </script>
@@ -1137,5 +1145,45 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
   })();
   </script>
+
+<!-- Bandeau de consentement cookies — Premier Ordre, pose le 2026-12-20 -->
+<style>
+#po-consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;background:#01082d;color:#fff;border:1px solid #4b37b1;border-radius:14px;padding:18px 20px;box-shadow:0 12px 40px rgba(1,8,45,.45);max-width:760px;margin:0 auto;font-family:inherit}
+#po-consent p{margin:0 0 12px;font-size:14px;line-height:1.55}
+#po-consent .po-btns{display:flex;gap:10px;flex-wrap:wrap}
+#po-consent button{cursor:pointer;border-radius:9px;padding:10px 18px;font-size:14px;font-weight:600;border:1px solid #7333de}
+#po-accept{background:linear-gradient(92deg,#4b37b1,#7333de);color:#fff}
+#po-refuse{background:transparent;color:#fff}
+#po-cookies-link{position:fixed;left:14px;bottom:14px;z-index:9998;background:#01082d;color:#cfd2ff;border:1px solid #4b37b1;border-radius:999px;padding:6px 14px;font-size:12px;cursor:pointer}
+</style>
+<div id="po-consent" role="dialog" aria-label="Consentement cookies" hidden>
+  <p>Nous utilisons des cookies de mesure d'audience (Google Analytics) pour comprendre comment ce site est utilise et l'ameliorer. Aucun cookie publicitaire. Vous pouvez accepter ou refuser : votre choix est conserve sur cet appareil.</p>
+  <div class="po-btns">
+    <button id="po-accept" type="button">Tout accepter</button>
+    <button id="po-refuse" type="button">Tout refuser</button>
+  </div>
+</div>
+<button id="po-cookies-link" type="button" hidden>Cookies</button>
+<script>
+(function () {
+  var banner = document.getElementById('po-consent');
+  var link = document.getElementById('po-cookies-link');
+  var choice = null;
+  try { choice = localStorage.getItem('po_consent'); } catch (e) {}
+  function show() { banner.hidden = false; link.hidden = true; }
+  function hide() { banner.hidden = true; link.hidden = false; }
+  function set(v) {
+    try { localStorage.setItem('po_consent', v); } catch (e) {}
+    if (typeof gtag === 'function') {
+      gtag('consent', 'update', { 'analytics_storage': v === 'granted' ? 'granted' : 'denied' });
+    }
+    hide();
+  }
+  document.getElementById('po-accept').addEventListener('click', function () { set('granted'); });
+  document.getElementById('po-refuse').addEventListener('click', function () { set('denied'); });
+  link.addEventListener('click', show);
+  if (choice === 'granted' || choice === 'denied') { hide(); } else { show(); }
+})();
+</script>
 </body>
 </html>
