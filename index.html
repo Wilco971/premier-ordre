@@ -398,6 +398,29 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .footer-head {display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;font-size:14px;padding-bottom:30px;border-bottom:1px solid #ffffff29;margin-bottom:24px}
     .footer-head .brand {margin-right:auto}
     footer p {font-size:13px;color:#c9c2e8;margin-top:13px}
+    .footer-grid {display:grid;grid-template-columns:1.5fr .8fr .8fr .9fr;gap:36px;padding-bottom:30px;border-bottom:1px solid #ffffff29;margin-bottom:26px}
+    .footer-brand .brand {margin-bottom:14px}
+    .footer-brand p {margin-top:0;max-width:320px;line-height:1.6}
+    .trust-badges {display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+    .trust-badges span {display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:#e9e5fa;border:1px solid #ffffff2e;border-radius:999px;padding:6px 11px}
+    .trust-badges svg {width:14px;height:14px;flex:none}
+    .socials {display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+    .socials a {display:grid;place-items:center;width:40px;height:40px;border:1px solid #ffffff2e;border-radius:50%;color:#fff;transition:background .2s,border-color .2s}
+    .socials a:hover {background:#ffffff17;border-color:#ffffff59;text-decoration:none}
+    .socials svg {width:19px;height:19px}
+    .footer-col h4 {font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:#fff;margin:2px 0 15px;font-weight:700}
+    .footer-col a {display:block;font-size:14px;color:#c9c2e8;margin-bottom:11px;width:fit-content}
+    .footer-col p {margin-top:0;line-height:1.6}
+    .footer-cta {display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;background:linear-gradient(120deg,#4b37b1,#7333de);border-radius:14px;padding:22px 26px;margin-bottom:30px}
+    .footer-cta strong {font-size:17px;color:#fff;margin-right:auto;line-height:1.4}
+    .footer-cta .btn {background:#fff;color:#01082d}
+    .pay-row {display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:18px}
+    .pay-label {display:inline-flex;align-items:center;gap:7px;font-size:13px;color:#c9c2e8}
+    .pay-label svg {width:15px;height:15px}
+    .pay-cards {display:flex;flex-wrap:wrap;gap:6px}
+    .pay-cards span {font-size:10.5px;font-weight:700;letter-spacing:.02em;background:#fff;color:#1a1f36;border-radius:5px;padding:4px 8px;line-height:1.25}
+    @media(max-width:950px) {.footer-grid {grid-template-columns:1fr 1fr}}
+    @media(max-width:560px) {.footer-grid {grid-template-columns:1fr}.footer-cta strong {margin-right:0}}
     .mobile-buy {display:none}
 
     @media(min-width:761px) and (max-width:1180px) {
@@ -1028,14 +1051,55 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
   <footer>
     <div class="wrap">
-      <div class="footer-head"><a href="#haut" class="brand" aria-label="Premier Ordre, retour en haut">
-          <img src="logo.svg" alt="" width="38" height="38">
-          <span>Premier Ordre</span>
-        </a>
-        <a href="#sommaire">Sommaire</a><a href="#acheter">Le pack</a><a href="#accompagnement">Accompagnement</a><a href="/portefeuille.html">Portefeuille</a><a href="/pea.html">Guide PEA</a><a href="/etf.html">Guide ETF</a><a href="/erreurs-debutant-bourse.html">Erreurs de débutant</a><a href="https://x.com/PremierOrdreFR">X</a><a href="https://www.instagram.com/premierordre.fr/">Instagram</a><a href="mailto:contact@premierordre.fr">contact@premierordre.fr</a>
+      <div class="footer-cta">
+        <strong>Prêt à comprendre avant d’investir&nbsp;?</strong>
+        <a class="btn" href="#acheter">Découvrir le pack ETF – 19&nbsp;€</a>
+      </div>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#haut" class="brand" aria-label="Premier Ordre, retour en haut">
+            <img src="logo.svg" alt="" width="38" height="38">
+            <span>Premier Ordre</span>
+          </a>
+          <p>La bourse expliquée aux débutants&nbsp;: les ETF, le PEA et le compte-titres, en français et sans jargon.</p>
+          <div class="trust-badges">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Contenu 100&nbsp;% éducatif</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>Accès immédiat après paiement</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sans promesse de gain</span>
+          </div>
+          <div class="socials">
+            <a href="https://x.com/PremierOrdreFR" target="_blank" rel="noopener" aria-label="Premier Ordre sur X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+            <a href="https://www.instagram.com/premierordre.fr" target="_blank" rel="noopener" aria-label="Premier Ordre sur Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a>
+            <a href="https://www.facebook.com/premierordre.fr" target="_blank" rel="noopener" aria-label="Premier Ordre sur Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <a href="https://www.youtube.com/@PremierOrdreFR" target="_blank" rel="noopener" aria-label="Premier Ordre sur YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg></a>
+            <a href="https://www.tiktok.com/@premierordre" target="_blank" rel="noopener" aria-label="Premier Ordre sur TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></a>
+          </div>
+        </div>
+        <nav class="footer-col" aria-label="Navigation">
+          <h4>Navigation</h4>
+          <a href="#sommaire">Sommaire</a>
+          <a href="#acheter">Le pack ETF</a>
+          <a href="#accompagnement">Accompagnement</a>
+          <a href="/portefeuille.html">Portefeuille</a>
+        </nav>
+        <nav class="footer-col" aria-label="Ressources">
+          <h4>Ressources</h4>
+          <a href="/pea.html">Guide PEA</a>
+          <a href="/etf.html">Guide ETF</a>
+          <a href="/erreurs-debutant-bourse.html">Erreurs de débutant</a>
+        </nav>
+        <div class="footer-col">
+          <h4>Légal</h4>
+          <p>Premier Ordre — EI Wilco François<br>SIRET 843 539 115 00033<br>24 rue de Champagne, 29200 Brest, France</p>
+          <a href="mailto:contact@premierordre.fr">contact@premierordre.fr</a>
+        </div>
       </div>
       <p>Contenu éducatif. Ceci n’est pas un conseil en investissement. Investir comporte un risque de perte en capital. Les performances passées ne préjugent pas des performances futures.</p>
-      <p>© 2026 Premier Ordre · EI Wilco François · SIRET 843 539 115 00033 · 24 rue de Champagne, 29200 Brest, France<br>TVA non applicable, art. 293 B du CGI · Paiement sécurisé par Stripe</p>
+      <div class="pay-row">
+        <span class="pay-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Paiement sécurisé par Stripe</span>
+        <span class="pay-cards"><span>VISA</span><span>Mastercard</span><span>AMEX</span><span>Apple&nbsp;Pay</span></span>
+      </div>
+      <p>© 2026 Premier Ordre · EI Wilco François · SIRET 843 539 115 00033 · 24 rue de Champagne, 29200 Brest, France<br>TVA non applicable, art. 293 B du CGI</p>
     </div>
   </footer>
 
